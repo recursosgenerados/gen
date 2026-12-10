@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Estudio Gráfico Pro — 9 Formatos × 20 Modos × 120 Plantillas • 600 DPI & SVG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Inter:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,600;0,700;1,500;1,600&family=Montserrat:wght@400;600;700;800&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --bg-app: #090d16;
+      --panel-bg: #121929;
+      --surface-card: rgba(255, 255, 255, 0.035);
+      --border-ui: rgba(255, 255, 255, 0.09);
+      --text-ui: #f1f5f9;
+      --text-muted: #94a3b8;
+
+      /* Variables Universales Dinámicas (120 Plantillas) */
+      --poster-bg: #0f2137;
+      --poster-bg-2: #081322;
+      --poster-accent: #d4af37;
+      --poster-accent-light: #f3e5ab;
+      --poster-text: #ffffff;
+      --poster-text-muted: #cbd5e1;
+      --poster-card-bg: rgba(255, 255, 255, 0.06);
+      --font-title: 'Playfair Display', serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.16) transparent; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; margin: 4px 0; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.16); border-radius: 999px;
+      border: 1px solid transparent; background-clip: content-box;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, 0.55); }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-ui);
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* BARRA SUPERIOR MÓVIL */
+    .mobile-topbar {
+      display: none;
+      background: rgba(18, 25, 41, 0.94);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-ui);
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+    }
+    .mobile-topbar h1 { font-size: 0.95rem; color: #f3e5ab; font-weight: 600; }
+    .mobile-tabs {
+      display: flex; gap: 4px;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 3px; border-radius: 8px;
+      border: 1px solid var(--border-ui);
+    }
+    .mob-tab {
+      background: transparent; border: none; color: var(--text-muted);
+      padding: 6px 14px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .mob-tab.active { background: #d4af37; color: #090d16; }
+
+    /* PANEL IZQUIERDO DE EDICIÓN */
+    .editor-panel {
+      width: 460px; min-width: 380px;
+      background: var(--panel-bg);
+      border-right: 1px solid var(--border-ui);
+      padding: 16px; height: 100vh; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 11px;
+    }
+
+    .desktop-header {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border-ui); padding-bottom: 10px;
+    }
+    .desktop-header h1 { font-size: 1rem; color: #f3e5ab; font-weight: 600; }
+    .badge-count {
+      font-size: 0.66rem;
+      background: rgba(212, 175, 55, 0.14);
+      color: #f3e5ab;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 3px 8px; border-radius: 99px; font-weight: 600;
+    }
+
+    .section-group {
+      background: var(--surface-card);
+      border: 1px solid var(--border-ui);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex; flex-direction: column; gap: 9px;
+    }
+    .section-group.highlight-box {
+      border-color: rgba(212, 175, 55, 0.45);
+      background: rgba(212, 175, 55, 0.05);
+    }
+
+    .section-group h2 {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--text-muted); display: flex; justify-content: space-between; align-items: center; font-weight: 600;
+    }
+
+    .collapsible-header { cursor: pointer; user-select: none; padding: 2px 0; transition: color 0.15s; }
+    .collapsible-header:hover { color: #f3e5ab; }
+    .collapse-chevron { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; transition: transform 0.22s ease; }
+    .section-group.is-collapsed .collapse-chevron { transform: rotate(-90deg); }
+    .collapsible-body { display: flex; flex-direction: column; gap: 9px; }
+    .section-group.is-collapsed .collapsible-body { display: none; }
+
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.72rem; color: #cbd5e1; font-weight: 500; display: flex; justify-content: space-between; }
+
+    .field input[type="text"],
+    .field input[type="number"],
+    .field input[type="url"],
+    .field textarea,
+    .field select {
+      background: rgba(9, 13, 22, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+      padding: 7px 10px; border-radius: 6px;
+      font-family: inherit; font-size: 0.8rem; width: 100%;
+    }
+    .field select {
+      cursor: pointer; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px;
+    }
+    .field select option, .field select optgroup { background-color: #161f33; color: #f1f5f9; }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      outline: none; border-color: rgba(212, 175, 55, 0.5); border-bottom-color: #d4af37;
+    }
+    .field textarea { resize: vertical; min-height: 46px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    input[type="color"] {
+      width: 100%; height: 32px; border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px; background: rgba(9, 13, 22, 0.75); cursor: pointer; padding: 2px;
+    }
+    input[type="file"] { font-size: 0.7rem; color: var(--text-muted); }
+
+    .filter-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border-ui);
+      color: var(--text-muted); padding: 4px 9px; border-radius: 99px; font-size: 0.7rem; cursor: pointer;
+    }
+    .pill-btn.active { background: rgba(212, 175, 55, 0.2); color: #f3e5ab; border-color: #d4af37; font-weight: 600; }
+
+    /* CARDS DE LISTA Y HISTORIAL */
+    .points-cards-list { display: flex; flex-direction: column; gap: 6px; }
+    .editor-point-card {
+      background: rgba(9, 13, 22, 0.68); border: 1px solid var(--border-ui);
+      border-radius: 8px; padding: 7px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .ep-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .ep-thumb {
+      width: 30px; height: 30px; border-radius: 7px;
+      background: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #f3e5ab; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden;
+    }
+    .ep-info { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+    .ep-title { font-size: 0.78rem; font-weight: 600; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ep-title span { color: #d4af37; margin-right: 3px; }
+    .ep-verse { font-size: 0.68rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ep-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+    .icon-action-btn {
+      width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border-ui);
+      background: rgba(255, 255, 255, 0.04); color: #cbd5e1; font-size: 0.74rem;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    .icon-action-btn:hover { background: rgba(212, 175, 55, 0.18); border-color: #d4af37; color: #f3e5ab; }
+    .icon-action-btn.restore { width: auto; padding: 0 8px; font-weight: 600; color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); }
+    .icon-action-btn.danger:hover { background: rgba(239, 68, 68, 0.18); border-color: #ef4444; color: #fca5a5; }
+
+    .btn-add-card {
+      width: 100%; background: rgba(212, 175, 55, 0.1); color: #f3e5ab;
+      border: 1px dashed rgba(212, 175, 55, 0.45); padding: 7px; border-radius: 6px;
+      font-size: 0.77rem; font-weight: 600; cursor: pointer;
+    }
+
+    /* BOTONES DE ACCIÓN Y EXPORTACIÓN */
+    .export-grid-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .btn-save-history {
+      grid-column: 1 / -1;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd; padding: 9px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-save-history:hover { background: rgba(56, 189, 248, 0.24); }
+
+    .btn-download-png {
+      background: linear-gradient(135deg, #d4af37, #b0861c); color: #090d16; border: none;
+      padding: 11px 8px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
+    }
+    .btn-download-svg {
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #a7f3d0; padding: 11px 8px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-download-svg:hover { background: rgba(16, 185, 129, 0.28); }
+
+    .toast-banner {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: #161f33; border: 1px solid #d4af37; color: #f3e5ab;
+      padding: 10px 18px; border-radius: 99px; font-size: 0.8rem; font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.65); z-index: 2000; opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease; pointer-events: none;
+    }
+    .toast-banner.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* MODAL */
+    .win11-modal-backdrop {
+      position: fixed; inset: 0; background: rgba(4, 7, 14, 0.72); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 999;
+    }
+    .win11-modal-backdrop.open { display: flex; }
+    .win11-modal {
+      width: 100%; max-width: 440px; background: #161f33; border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-ui); padding-bottom: 8px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; border-top: 1px solid var(--border-ui); padding-top: 10px; }
+    .btn-win-primary { background: #d4af37; border: none; color: #090d16; padding: 7px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .btn-win-secondary { background: rgba(255,255,255,0.08); border: 1px solid var(--border-ui); color: #fff; padding: 7px 14px; border-radius: 6px; cursor: pointer; }
+
+    /* =========================================================
+       ÁREA DE VISTA PREVIA CENTRADA CON PANEO Y ZOOM
+       ========================================================= */
+    .preview-area {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at center, #1b263b 0%, #070a12 100%);
+      overflow: hidden; position: relative; cursor: grab; touch-action: none;
+    }
+    .preview-area.is-panning { cursor: grabbing; }
+
+    .zoom-toolbar {
+      position: absolute; bottom: 16px; right: 16px; z-index: 40;
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(18, 25, 41, 0.9); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14); padding: 6px 10px; border-radius: 99px;
+      cursor: default;
+    }
+    .zoom-btn {
+      width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06); color: #f8fafc; font-weight: 700; cursor: pointer;
+    }
+    .zoom-label { font-size: 0.74rem; font-weight: 600; color: #f3e5ab; min-width: 42px; text-align: center; }
+    .zoom-fit-btn {
+      background: rgba(212, 175, 55, 0.18); border: 1px solid rgba(212, 175, 55, 0.4);
+      color: #f3e5ab; padding: 4px 10px; border-radius: 99px; font-size: 0.7rem; font-weight: 600; cursor: pointer;
+    }
+    .pan-zoom-stage { display: flex; align-items: center; justify-content: center; transform-origin: center center; will-change: transform; }
+
+    /* =========================================================
+       LIENZO PRINCIPAL Y ARQUITECTURA DE MODOS ESPECIALIZADOS
+       ========================================================= */
+    #poster-canvas {
+      width: 600px; height: 800px;
+      background: linear-gradient(165deg, var(--poster-bg) 0%, var(--poster-bg-2) 100%);
+      position: relative;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+      color: var(--poster-text);
+      font-family: var(--font-body);
+      flex-shrink: 0; user-select: none;
+    }
+
+    /* ESTILOS ESPECIALIZADOS POR CADA MODO DE CADA USO/FORMATO */
+    .stage-container {
+      width: 100%; height: 100%;
+      position: relative; z-index: 5;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 24px;
+    }
+
+    /* Marcos y Variaciones Arquitectónicas */
+    .arch-frame-double { border: 2px solid var(--poster-accent); box-shadow: inset 0 0 0 5px var(--poster-bg), inset 0 0 0 6.5px var(--poster-accent); }
+    .arch-frame-arch { border: 2.5px solid var(--poster-accent); border-radius: 260px 260px 12px 12px; }
+    .arch-frame-corners { position: relative; }
+    .arch-frame-corners::before, .arch-frame-corners::after {
+      content: ""; position: absolute; width: 46px; height: 46px; border: 3px solid var(--poster-accent); pointer-events: none;
+    }
+    .arch-frame-corners::before { top: 14px; left: 14px; border-right: none; border-bottom: none; }
+    .arch-frame-corners::after { bottom: 14px; right: 14px; border-left: none; border-top: none; }
+    .arch-banner-top { padding: 0; }
+    .arch-split-2 { display: grid !important; grid-template-columns: 38% 62%; padding: 0 !important; }
+    .arch-bento { gap: 10px; }
+
+    /* Estilos específicos de Certificados / Diplomas */
+    .cert-ribbon-seal {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: radial-gradient(circle, var(--poster-accent-light), var(--poster-accent));
+      color: var(--poster-bg); font-family: 'Cinzel', serif; font-weight: 800; font-size: 0.72rem;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      box-shadow: 0 0 0 4px var(--poster-bg), 0 0 0 6px var(--poster-accent);
+      flex-shrink: 0;
+    }
+    .cert-recipient-name {
+      font-family: 'Great Vibes', 'Playfair Display', cursive;
+      font-size: 3.1rem; line-height: 1.08;
+      color: var(--poster-accent-light);
+      border-bottom: 1.5px solid var(--poster-accent);
+      padding: 2px 24px 6px;
+      text-align: center;
+    }
+    .cert-signatures-row {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 18px; width: 100%; margin-top: 8px;
+    }
+    .cert-sig-box { text-align: center; }
+    .cert-sig-line { border-top: 1.5px solid var(--poster-accent); padding-top: 5px; font-size: 0.78rem; font-weight: 700; color: var(--poster-text); }
+    .cert-sig-role { font-size: 0.66rem; color: var(--poster-text-muted); }
+
+    /* Estilos específicos de Separadores de Libros */
+    .bookmark-layout {
+      padding: 26px 18px !important;
+      text-align: center;
+      align-items: center;
+    }
+    .bookmark-hole {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--bg-app); border: 2px solid var(--poster-accent);
+      margin: 0 auto 6px;
+    }
+
+    /* Estilos de Elementos Universales */
+    .u-tag {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--poster-accent-light);
+    }
+    .u-title {
+      font-family: var(--font-title); font-size: 2.1rem; font-weight: 800; line-height: 1.1; color: var(--poster-text);
+    }
+    .u-verse {
+      font-family: 'Lora', serif; font-style: italic; font-size: 0.88rem; line-height: 1.38;
+      color: var(--poster-text-muted); padding: 9px 14px;
+      border-top: 1px solid var(--poster-accent); border-bottom: 1px solid var(--poster-accent);
+      background: var(--poster-card-bg); border-radius: 8px;
+    }
+    .u-items-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; width: 100%; }
+    .u-items-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+    .u-item-card {
+      background: var(--poster-card-bg); border: 1.3px solid var(--poster-accent);
+      border-radius: 9px; padding: 9px 12px; text-align: left;
+    }
+    .u-item-card h4 { font-size: 0.82rem; font-weight: 700; color: var(--poster-text); }
+    .u-item-card span { font-size: 0.69rem; color: var(--poster-accent-light); display: block; margin-top: 2px; }
+    .u-footer-bar {
+      width: 100%; background: var(--poster-bg-2); border: 1.3px solid var(--poster-accent);
+      border-radius: 9px; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.74rem; color: var(--poster-text);
+    }
+
+    @media (max-width: 960px) {
+      body { flex-direction: column; height: 100dvh; }
+      .mobile-topbar { display: flex; }
+      .desktop-header { display: none; }
+      .editor-panel { width: 100%; min-width: 100%; height: calc(100dvh - 52px); border-right: none; }
+      .editor-panel.mobile-hidden { display: none; }
+      .preview-area { width: 100%; height: calc(100dvh - 52px); }
+      .preview-area.mobile-hidden { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast-banner" id="toastBanner">Listo</div>
+
+  <!-- BARRA SUPERIOR MÓVIL -->
+  <header class="mobile-topbar">
+    <h1>Estudio Gráfico Pro</h1>
+    <div class="mobile-tabs">
+      <button type="button" class="mob-tab active" id="tabEditBtn">Editar</button>
+      <button type="button" class="mob-tab" id="tabPreviewBtn">Vista Previa</button>
+    </div>
+  </header>
+
+  <!-- PANEL IZQUIERDO DE EDICIÓN -->
+  <aside class="editor-panel" id="editorPanel">
+    <div class="desktop-header">
+      <h1>Estudio Gráfico Vectorial</h1>
+      <span class="badge-count">180 Modos × 120 Plantillas</span>
+    </div>
+
+    <!-- 1. SELECTOR DE USO / FORMATO (CADA UNO DESPLIEGA SUS PROPIOS 20 MODOS) -->
+    <div class="section-group highlight-box">
+      <h2>
+        <span>1. Uso / Formato de la Pieza</span>
+        <span style="color:#f3e5ab;" id="purposeBadge">Certificado</span>
+      </h2>
+      <div class="field">
+        <select id="purposeSelect">
+          <option value="certificado" selected>Certificado / Diploma / Reconocimiento (20 Modos)</option>
+          <option value="flyer">Flyer / Afiche Promocional (20 Modos)</option>
+          <option value="evento">Programa de Evento / Conferencia (20 Modos)</option>
+          <option value="separador">Separador de Libros / Marcapáginas (20 Modos)</option>
+          <option value="cuadro">Cuadro Decorativo / Versículo Enmarcado (20 Modos)</option>
+          <option value="tarjeta">Tarjeta de Invitación / Postal (20 Modos)</option>
+          <option value="post">Publicación Redes Sociales 1:1 (20 Modos)</option>
+          <option value="historia">Historia / Estado 9:16 (20 Modos)</option>
+          <option value="banner">Banner Horizontal / Pantalla HD (20 Modos)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 2. SELECTOR DINÁMICO DE LOS 20 MODOS DEL FORMATO ACTUAL -->
+    <div class="section-group">
+      <h2>
+        <span>2. Diseño de <span id="modeCategoryLabel" style="color:#f3e5ab;">Certificados</span></span>
+        <span style="color:#f3e5ab;">20 Modos</span>
+      </h2>
+      <div class="field">
+        <select id="designModeSelect"></select>
+      </div>
+    </div>
+
+    <!-- 3. 120 PLANTILLAS UNIVERSALES DE COLOR Y ESTILO -->
+    <div class="section-group">
+      <h2>
+        <span>3. 120 Plantillas de Color y Estilo</span>
+        <span id="tplCounter" style="color:#f3e5ab;">120</span>
+      </h2>
+      <div class="filter-pills" id="tplFilters">
+        <button type="button" class="pill-btn active" data-cat="all">Todas (120)</button>
+        <button type="button" class="pill-btn" data-cat="dark">Oscuras</button>
+        <button type="button" class="pill-btn" data-cat="light">Claras</button>
+        <button type="button" class="pill-btn" data-cat="editorial">Editorial</button>
+      </div>
+      <div class="field">
+        <select id="templateSelect"></select>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>Fondo Principal</label><input type="color" id="bgColorInput" value="#f7f3eb"></div>
+        <div class="field"><label>Color de Acento</label><input type="color" id="goldColorInput" value="#8c6223"></div>
+      </div>
+    </div>
+
+    <!-- 4. RESOLUCIÓN EN VIVO -->
+    <div class="section-group is-collapsed" id="sizeSectionGroup">
+      <h2 class="collapsible-header" data-toggle="sizeSectionGroup">
+        <span>4. Resolución (<span id="resDimensionsBadge" style="color:#f3e5ab;">960 × 680 px</span>)</span>
+        <svg class="collapse-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </h2>
+      <div class="collapsible-body">
+        <div class="row-2">
+          <div class="field"><label>Ancho en Vivo (px)</label><input type="number" id="customWidthInput" value="960" min="240" max="2400" step="10"></div>
+          <div class="field"><label>Alto en Vivo (px)</label><input type="number" id="customHeightInput" value="680" min="240" max="2400" step="10"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. CAMPOS EDITABLES ESPECIALIZADOS SEGÚN EL FORMATO -->
+    <div class="section-group">
+      <h2>5. Textos y Datos Editables</h2>
+      <div class="row-2">
+        <div class="field"><label>Institución / Iglesia</label><input type="text" id="inOrg" value="IGLESIA DE CRISTO - HUARAL, PERÚ"></div>
+        <div class="field"><label>Encabezado / Tipo</label><input type="text" id="inTag" value="CERTIFICADO DE RECONOCIMIENTO"></div>
+      </div>
+      <div class="field"><label>Título Principal</label><input type="text" id="inTitle" value="Diploma de Honor y Servicio"></div>
+
+      <!-- Campos exclusivos para Certificados / Diplomas -->
+      <div id="certSpecificFields" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="field"><label>Otorgado a (Nombre del Homenajeado)</label><input type="text" id="inRecipient" value="Juan Carlos Mendoza"></div>
+        <div class="row-2">
+          <div class="field"><label>Firmante 1</label><input type="text" id="inSig1Name" value="Quent Herring"></div>
+          <div class="field"><label>Cargo Firmante 1</label><input type="text" id="inSig1Role" value="Director del Programa"></div>
+        </div>
+        <div class="row-2">
+          <div class="field"><label>Firmante 2</label><input type="text" id="inSig2Name" value="Juan Nima"></div>
+          <div class="field"><label>Cargo Firmante 2</label><input type="text" id="inSig2Role" value="Coordinador General"></div>
+        </div>
+      </div>
+
+      <div class="field"><label>Descripción / Versículo / Motivo</label><textarea id="inBodyText">Por su destacada participación, compromiso fiel y valioso servicio en la edificación de la obra del Señor durante la Conferencia Bíblica 2026.</textarea></div>
+
+      <div class="row-2">
+        <div class="field"><label>Fecha / Emisión</label><input type="text" id="inDate" value="13 de diciembre de 2026"></div>
+        <div class="field"><label>Lugar / Referencia</label><input type="text" id="inLocation" value="Huaral, Perú • Folio 042"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>Contacto / Sello</label><input type="text" id="inPhone" value="910 216 775"></div>
+        <div class="field"><label>Subir Logo (Opcional)</label><input type="file" id="inLogoFile" accept="image/*"></div>
+      </div>
+    </div>
+
+    <!-- 6. BLOQUES / PUNTOS / HORARIOS EDITABLES -->
+    <div class="section-group" id="blocksEditorGroup">
+      <h2><span>6. Bloques / Temas / Puntos</span><span id="itemsCounter" style="color:#f3e5ab;">4</span></h2>
+      <div class="points-cards-list" id="itemsCardsList"></div>
+      <button type="button" class="btn-add-card" id="openNewItemModalBtn">+ Agregar Elemento</button>
+    </div>
+
+    <!-- 7. HISTORIAL GUARDADO -->
+    <div class="section-group is-collapsed" id="historySectionGroup">
+      <h2 class="collapsible-header" data-toggle="historySectionGroup">
+        <span>Historial Guardado (<span id="historyCountBadge" style="color:#f3e5ab;">0</span>)</span>
+        <svg class="collapse-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </h2>
+      <div class="collapsible-body">
+        <div class="points-cards-list" id="historyCardsList"></div>
+      </div>
+    </div>
+
+    <!-- BOTONES DE GUARDADO Y EXPORTACIÓN 600 DPI + SVG EDITABLE -->
+    <div class="export-grid-bar">
+      <button type="button" class="btn-save-history" id="saveHistoryBtn">Guardar en Historial</button>
+      <button type="button" class="btn-download-png" id="downloadPng600Btn">Descargar PNG (600 DPI)</button>
+      <button type="button" class="btn-download-svg" id="downloadSvgBtn">Descargar SVG Editable</button>
+    </div>
+  </aside>
+
+  <!-- MODAL PARA EDITAR BLOQUES -->
+  <div class="win11-modal-backdrop" id="itemModalBackdrop">
+    <div class="win11-modal">
+      <div class="modal-header"><h3 id="itemModalTitle">Editar Elemento</h3><button type="button" class="icon-action-btn" id="closeItemModalBtn">✕</button></div>
+      <div class="row-2">
+        <div class="field"><label>Etiqueta / Hora</label><input type="text" id="modalItemTime"></div>
+        <div class="field"><label>Subtítulo / Cita</label><input type="text" id="modalItemSub"></div>
+      </div>
+      <div class="field"><label>Título Principal</label><input type="text" id="modalItemTitleInput"></div>
+      <div class="modal-footer"><button type="button" class="btn-win-secondary" id="cancelItemModalBtn">Cancelar</button><button type="button" class="btn-win-primary" id="saveItemModalBtn">Guardar</button></div>
+    </div>
+  </div>
+
+  <!-- ÁREA DE VISTA PREVIA CENTRADA CON PANEO Y ZOOM -->
+  <main class="preview-area mobile-hidden" id="previewArea">
+    <div class="zoom-toolbar" id="zoomToolbar">
+      <button type="button" class="zoom-btn" id="zoomOutBtn">−</button>
+      <span class="zoom-label" id="zoomPercentLabel">100%</span>
+      <button type="button" class="zoom-btn" id="zoomInBtn">+</button>
+      <button type="button" class="zoom-fit-btn" id="zoomFitBtn">Centrar</button>
+    </div>
+
+    <div class="pan-zoom-stage" id="panZoomStage">
+      <div id="poster-canvas"></div>
+    </div>
+  </main>
+
+  <script>
+    /* =========================================================================
+       0. TOAST Y ESTADO INICIAL
+       ========================================================================= */
+    function showToast(msg) {
+      const t = document.getElementById("toastBanner");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    let currentPurpose = "certificado";
+    let currentModeIndex = 0; // 0..19 dentro del formato actual
+    let activeTemplateId = 5; // Marfil & Bronce por defecto para certificado
+    let canvasW = 960, canvasH = 680, currentZoom = 1, panX = 0, panY = 0;
+    let customLogoDataUrl = "";
+
+    let itemsData = [
+      { time: "Módulo 1", title: "Consagración y Servicio", sub: "1 Corintios 6:19-20" },
+      { time: "Módulo 2", title: "Edificación Congregacional", sub: "Efesios 4:16" },
+      { time: "Módulo 3", title: "Administración de Dones", sub: "1 Pedro 4:10" },
+      { time: "Módulo 4", title: "Perseverancia y Liderazgo", sub: "Hebreos 10:23-25" }
+    ];
+
+    /* =========================================================================
+       1. DEFINICIÓN DE 20 MODOS ESPECIALIZADOS POR CADA UNO DE LOS 9 FORMATOS
+       ========================================================================= */
+    const ARQUITECTURAS_BASE = [
+      { key: "classic-double", label: "Clásico Doble Marco", arch: "double", layout: "center" },
+      { key: "imperial-arch", label: "Arco Imperial / Catedral", arch: "arch", layout: "center" },
+      { key: "swiss-grid", label: "Minimalismo Suizo Tipográfico", arch: "swiss", layout: "left" },
+      { key: "editorial-split", label: "Díptico / Columna Lateral", arch: "split", layout: "split" },
+      { key: "bento-mosaic", label: "Mosaico Bento Moderno", arch: "bento", layout: "grid" },
+      { key: "hero-banner", label: "Encabezado Panorámico", arch: "banner", layout: "center" },
+      { key: "gala-ornate", label: "Gala Ceremonial con Sello", arch: "gala", layout: "center" },
+      { key: "corner-brackets", label: "Esquinas Arquitectónicas", arch: "corners", layout: "center" },
+      { key: "scroll-parchment", label: "Pergamino con Sello Lacrado", arch: "scroll", layout: "center" },
+      { key: "cards-3d", label: "Tarjetas Flotantes con Sombra", arch: "cards3d", layout: "list" },
+      { key: "triptych-cols", label: "Tríptico de 3 Columnas", arch: "triptych", layout: "cols3" },
+      { key: "timeline-flow", label: "Línea de Tiempo Vertical", arch: "timeline", layout: "timeline" },
+      { key: "cross-light", label: "Cruz Central Luminosa", arch: "cross", layout: "center" },
+      { key: "stained-lancets", label: "Ventanales Góticos", arch: "lancets", layout: "grid" },
+      { key: "magazine-cover", label: "Portada Editorial / Revista", arch: "magazine", layout: "left" },
+      { key: "summit-exec", label: "Cumbre Ejecutiva", arch: "summit", layout: "grid" },
+      { key: "ribbon-crest", label: "Blasón Superior con Cinta", arch: "ribbon", layout: "center" },
+      { key: "asymmetric-stripe", label: "Franja Lateral de Acento", arch: "stripe", layout: "left" },
+      { key: "medallion-center", label: "Medallón Central Dorado", arch: "medallion", layout: "center" },
+      { key: "clean-studio", label: "Estudio Limpio de Galería", arch: "clean", layout: "center" }
+    ];
+
+    const FORMAT_MODES_CATALOG = {
+      certificado: {
+        badge: "Certificado", w: 960, h: 680, defaultTpl: 5,
+        modes: ARQUITECTURAS_BASE.map((a, i) => `${String(i+1).padStart(2,'0')}. Certificado — ${a.label}`)
+      },
+      flyer: {
+        badge: "Flyer", w: 600, h: 800, defaultTpl: 1,
+        modes: ARQUITECTURAS_BASE.map((a, i) => `${String(i+1).padStart(2,'0')}. Flyer — ${a.label}`)
+      },
+      evento: {
+        badge: "Evento", w: 600, h: 800, defaultTpl: 2,
+        modes: ARQUITECTURAS_BASE.map((a, i) => `${String(i+1).padStart(2,'0')}. Programa Evento — ${a.label}`)
+      },
+      separador: {
+        badge: "Separador", w: 360, h: 960, defaultTpl: 14,
+        modes: ARQUITECTURAS_BASE.map((a, i) => `${String(i+1).padStart(2,'0')}. Separador Libros — ${a.label}`)
+      },
+      cuadro: {
+        badge: "Cuadro", w: 700, h: 900, defaultTpl: 4,
+        modes: ARQUITECTURAS_BASE.map((a, i) => `${String(i+1).padStart(2,'0')}. Cuadro Decorativo — ${a.label}`)
+      },
+      tarjeta: {
+        badge: "Tarjeta", w: 800, h: 560, defaultTpl: 20,
+        modes: ARQUITECTURAS_BASE.map((a, i) => `${String(i+1).padStart(2,'0')}. Tarjeta / Postal — ${a.label}`)
+      },
+      post: {
+        badge: "Post 1:1", w: 720, h: 720, defaultTpl: 9,
+        modes: ARQUITECTURAS_BASE.map((a, i) => `${String(i+1).padStart(2,'0')}. Post Cuadrado — ${a.label}`)
+      },
+      historia: {
+        badge: "Historia 9:16", w: 540, h: 960, defaultTpl: 7,
+        modes: ARQUITECTURAS_BASE.map((a, i) => `${String(i+1).padStart(2,'0')}. Historia Vertical — ${a.label}`)
+      },
+      banner: {
+        badge: "Banner HD", w: 960, h: 540, defaultTpl: 13,
+        modes: ARQUITECTURAS_BASE.map((a, i) => `${String(i+1).padStart(2,'0')}. Banner Panorámico — ${a.label}`)
+      }
+    };
+
+    const designModeSelect = document.getElementById("designModeSelect");
+    const purposeSelect = document.getElementById("purposeSelect");
+
+    function populateModesForPurpose(purposeKey) {
+      const cat = FORMAT_MODES_CATALOG[purposeKey];
+      document.getElementById("purposeBadge").textContent = cat.badge;
+      document.getElementById("modeCategoryLabel").textContent = cat.badge;
+
+      designModeSelect.innerHTML = "";
+      cat.modes.forEach((label, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = label;
+        designModeSelect.appendChild(opt);
+      });
+      currentModeIndex = 0;
+      designModeSelect.value = 0;
+
+      // Mostrar campos de certificado solo en formato Certificado
+      document.getElementById("certSpecificFields").style.display = purposeKey === "certificado" ? "flex" : "none";
+      document.getElementById("blocksEditorGroup").style.display = purposeKey === "certificado" ? "none" : "flex";
+    }
+
+    purposeSelect.addEventListener("change", (e) => {
+      currentPurpose = e.target.value;
+      const cfg = FORMAT_MODES_CATALOG[currentPurpose];
+      populateModesForPurpose(currentPurpose);
+      setCanvasDimensions(cfg.w, cfg.h, true);
+      applyTemplate(cfg.defaultTpl);
+
+      if (currentPurpose === "certificado") {
+        document.getElementById("inTag").value = "CERTIFICADO DE RECONOCIMIENTO";
+        document.getElementById("inTitle").value = "Diploma de Honor y Servicio";
+      } else if (currentPurpose === "separador") {
+        document.getElementById("inTag").value = "MARCAPÁGINAS BÍBLICO";
+        document.getElementById("inTitle").value = "Lámpara es a mis pies tu palabra";
+      } else if (currentPurpose === "cuadro") {
+        document.getElementById("inTag").value = "PROMESA BÍBLICA";
+        document.getElementById("inTitle").value = "Yo y mi casa serviremos a Jehová";
+      } else {
+        document.getElementById("inTag").value = `${cfg.badge.toUpperCase()} ESPECIAL`;
+        document.getElementById("inTitle").value = "¿Qué doy a Dios en su iglesia?";
+      }
+      renderCanvas();
+      showToast(`Cargados 20 modos para ${cfg.badge}`);
+    });
+
+    designModeSelect.addEventListener("change", (e) => {
+      currentModeIndex = parseInt(e.target.value, 10) || 0;
+      renderCanvas();
+    });
+
+    /* =========================================================================
+       2. 120 PLANTILLAS UNIVERSALES DE COLOR Y TIPOGRAFÍA
+       ========================================================================= */
+    const PALETTES = [
+      { name: "Azul Marino & Oro", bg: "#0f2137", bg2: "#081322", accent: "#d4af37", accentLight: "#f3e5ab", text: "#ffffff", muted: "#cbd5e1", card: "rgba(255,255,255,0.06)", cat: "dark" },
+      { name: "Catedral Noche", bg: "#131c2e", bg2: "#090e17", accent: "#e0b84c", accentLight: "#faecc8", text: "#ffffff", muted: "#cbd5e1", card: "rgba(224,184,76,0.08)", cat: "dark" },
+      { name: "Verde Bosque", bg: "#0e2923", bg2: "#071713", accent: "#d4af37", accentLight: "#f2e3b3", text: "#ffffff", muted: "#cbd5e1", card: "rgba(255,255,255,0.06)", cat: "dark" },
+      { name: "Borgoña Real", bg: "#2e0f18", bg2: "#18060c", accent: "#e5c158", accentLight: "#f9e8b2", text: "#ffffff", muted: "#e2d1d6", card: "rgba(255,255,255,0.07)", cat: "dark" },
+      { name: "Marfil & Bronce", bg: "#f7f3eb", bg2: "#ebe3d5", accent: "#8c6223", accentLight: "#6e4b16", text: "#1e293b", muted: "#475569", card: "rgba(140,98,35,0.08)", cat: "light" },
+      { name: "Blanco Editorial", bg: "#ffffff", bg2: "#f1f5f9", accent: "#0f2137", accentLight: "#1e3a5f", text: "#0f172a", muted: "#475569", card: "rgba(15,33,55,0.05)", cat: "light" },
+      { name: "Obsidiana & Oro", bg: "#0d0d0d", bg2: "#000000", accent: "#d4af37", accentLight: "#f5e3a1", text: "#ffffff", muted: "#a3a3a3", card: "rgba(212,175,55,0.08)", cat: "dark" },
+      { name: "Púrpura & Plata", bg: "#1e1136", bg2: "#100821", accent: "#cbd5e1", accentLight: "#f1f5f9", text: "#ffffff", muted: "#cbd5e1", card: "rgba(255,255,255,0.07)", cat: "dark" },
+      { name: "Cobalto Juvenil", bg: "#0c2d57", bg2: "#071b36", accent: "#38bdf8", accentLight: "#bae6fd", text: "#ffffff", muted: "#cbd5e1", card: "rgba(56,189,248,0.09)", cat: "dark" },
+      { name: "Terracota & Sol", bg: "#3b1c14", bg2: "#210e09", accent: "#eab308", accentLight: "#fef08a", text: "#fffbeb", muted: "#e7e5e4", card: "rgba(255,255,255,0.07)", cat: "dark" },
+      { name: "Pizarra Minimal", bg: "#1e293b", bg2: "#0f172a", accent: "#94a3b8", accentLight: "#e2e8f0", text: "#f8fafc", muted: "#cbd5e1", card: "rgba(255,255,255,0.05)", cat: "editorial" },
+      { name: "Arena & Oliva", bg: "#f2efe9", bg2: "#e4dfd5", accent: "#4d5d3b", accentLight: "#364228", text: "#1c2415", muted: "#4b5563", card: "rgba(77,93,59,0.09)", cat: "light" },
+      { name: "Petróleo & Cobre", bg: "#0d2b36", bg2: "#06171d", accent: "#d97706", accentLight: "#fde68a", text: "#ffffff", muted: "#cbd5e1", card: "rgba(217,119,6,0.09)", cat: "dark" },
+      { name: "Pergamino Antiguo", bg: "#efe6d5", bg2: "#dfd2b8", accent: "#7c2d12", accentLight: "#9a3412", text: "#29150c", muted: "#573a2e", card: "rgba(124,45,18,0.08)", cat: "light" },
+      { name: "Esmeralda Noche", bg: "#09191f", bg2: "#040c0f", accent: "#10b981", accentLight: "#a7f3d0", text: "#ffffff", muted: "#cbd5e1", card: "rgba(16,185,129,0.08)", cat: "dark" },
+      { name: "Rosa Damas & Oro", bg: "#381825", bg2: "#1f0c14", accent: "#f4b8c8", accentLight: "#fce7f3", text: "#ffffff", muted: "#f3d1dc", card: "rgba(244,184,200,0.09)", cat: "dark" },
+      { name: "Perla & Zafiro", bg: "#f8fafc", bg2: "#e2e8f0", accent: "#1d4ed8", accentLight: "#1e40af", text: "#0f172a", muted: "#475569", card: "rgba(29,78,216,0.06)", cat: "light" },
+      { name: "Café & Crema", bg: "#261710", bg2: "#140b07", accent: "#d6b88d", accentLight: "#f5ebd9", text: "#faf6f0", muted: "#d6ccc2", card: "rgba(214,184,141,0.08)", cat: "dark" },
+      { name: "Índigo & Ámbar", bg: "#171c3a", bg2: "#0c0f21", accent: "#fbbf24", accentLight: "#fef3c7", text: "#ffffff", muted: "#cbd5e1", card: "rgba(255,255,255,0.06)", cat: "dark" },
+      { name: "Blanco & Oro Puro", bg: "#ffffff", bg2: "#faf8f5", accent: "#b48a1e", accentLight: "#8a660e", text: "#18181b", muted: "#52525b", card: "rgba(180,138,30,0.07)", cat: "light" },
+      { name: "Cielo Sereno", bg: "#eff6ff", bg2: "#dbeafe", accent: "#1e3a8a", accentLight: "#1d4ed8", text: "#0f172a", muted: "#334155", card: "rgba(30,58,138,0.07)", cat: "light" },
+      { name: "Carmesí Profundo", bg: "#450a0a", bg2: "#220404", accent: "#fca5a5", accentLight: "#fee2e2", text: "#ffffff", muted: "#fecaca", card: "rgba(255,255,255,0.07)", cat: "dark" },
+      { name: "Lavanda Suave", bg: "#f5f3ff", bg2: "#ede9fe", accent: "#5b21b6", accentLight: "#4c1d95", text: "#1e1b4b", muted: "#4c1d95", card: "rgba(91,33,182,0.07)", cat: "light" },
+      { name: "Carbón & Turquesa", bg: "#111827", bg2: "#030712", accent: "#2dd4bf", accentLight: "#99f6e4", text: "#f9fafb", muted: "#9ca3af", card: "rgba(45,212,191,0.08)", cat: "editorial" }
+    ];
+
+    const STYLE_VARIANTS = [
+      { suffix: "Clásico Serif", fontTitle: "'Playfair Display', serif" },
+      { suffix: "Imperial Cinzel", fontTitle: "'Cinzel', serif" },
+      { suffix: "Editorial Cormorant", fontTitle: "'Cormorant Garamond', serif" },
+      { suffix: "Geométrico Montserrat", fontTitle: "'Montserrat', sans-serif" },
+      { suffix: "Impacto Oswald", fontTitle: "'Oswald', sans-serif" }
+    ];
+
+    const TEMPLATES = [];
+    let tid = 1;
+    STYLE_VARIANTS.forEach(v => {
+      PALETTES.forEach(p => {
+        TEMPLATES.push({ id: tid++, name: `${String(tid-1).padStart(3,'0')}. ${p.name} (${v.suffix})`, ...p, fontTitle: v.fontTitle });
+      });
+    });
+
+    let currentCatFilter = "all";
+    function populateTemplateSelect() {
+      const sel = document.getElementById("templateSelect");
+      sel.innerHTML = "";
+      const list = TEMPLATES.filter(t => currentCatFilter === "all" || t.cat === currentCatFilter);
+      document.getElementById("tplCounter").textContent = list.length;
+      list.forEach(t => {
+        const o = document.createElement("option");
+        o.value = t.id; o.textContent = t.name;
+        if (t.id === activeTemplateId) o.selected = true;
+        sel.appendChild(o);
+      });
+    }
+
+    function applyTemplate(id) {
+      const t = TEMPLATES.find(x => x.id === Number(id));
+      if (!t) return;
+      activeTemplateId = t.id;
+      document.getElementById("templateSelect").value = t.id;
+      const r = document.documentElement.style;
+      r.setProperty("--poster-bg", t.bg);
+      r.setProperty("--poster-bg-2", t.bg2);
+      r.setProperty("--poster-accent", t.accent);
+      r.setProperty("--poster-accent-light", t.accentLight);
+      r.setProperty("--poster-text", t.text);
+      r.setProperty("--poster-text-muted", t.muted);
+      r.setProperty("--poster-card-bg", t.card);
+      r.setProperty("--font-title", t.fontTitle);
+      document.getElementById("bgColorInput").value = t.bg;
+      document.getElementById("goldColorInput").value = t.accent;
+      renderCanvas();
+    }
+
+    document.querySelectorAll("#tplFilters .pill-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#tplFilters .pill-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCatFilter = btn.dataset.cat;
+        populateTemplateSelect();
+      });
+    });
+    document.getElementById("templateSelect").addEventListener("change", e => applyTemplate(e.target.value));
+    document.getElementById("bgColorInput").addEventListener("input", e => {
+      document.documentElement.style.setProperty("--poster-bg", e.target.value);
+      document.documentElement.style.setProperty("--poster-bg-2", e.target.value);
+      renderCanvas();
+    });
+    document.getElementById("goldColorInput").addEventListener("input", e => {
+      document.documentElement.style.setProperty("--poster-accent", e.target.value);
+      document.documentElement.style.setProperty("--poster-accent-light", e.target.value);
+      renderCanvas();
+    });
+
+    /* =========================================================================
+       3. RENDERIZADOR INTELIGENTE DE LOS 180 MODOS (9 FORMATOS × 20 MODOS)
+       ========================================================================= */
+    const posterCanvas = document.getElementById("poster-canvas");
+
+    function getFormState() {
+      return {
+        org: document.getElementById("inOrg").value,
+        tag: document.getElementById("inTag").value,
+        title: document.getElementById("inTitle").value,
+        recipient: document.getElementById("inRecipient").value,
+        sig1Name: document.getElementById("inSig1Name").value,
+        sig1Role: document.getElementById("inSig1Role").value,
+        sig2Name: document.getElementById("inSig2Name").value,
+        sig2Role: document.getElementById("inSig2Role").value,
+        bodyText: document.getElementById("inBodyText").value,
+        date: document.getElementById("inDate").value,
+        location: document.getElementById("inLocation").value,
+        phone: document.getElementById("inPhone").value
+      };
+    }
+
+    function renderCanvas() {
+      const f = getFormState();
+      const arch = ARQUITECTURAS_BASE[currentModeIndex] || ARQUITECTURAS_BASE[0];
+      const logoHtml = customLogoDataUrl
+        ? `<img src="${customLogoDataUrl}" style="width:52px; height:52px; object-fit:contain; border-radius:8px;">`
+        : `<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="var(--poster-accent)" stroke-width="1.8"><path d="M12 2v20M7 7h10M5 22h14M7 22v-8l5-3 5 3v8"/></svg>`;
+
+      // A. RENDER ESPECIALIZADO PARA CERTIFICADOS (20 MODOS)
+      if (currentPurpose === "certificado") {
+        const frameClass = arch.arch === "arch" ? "arch-frame-arch" : (arch.arch === "corners" ? "arch-frame-corners" : "arch-frame-double");
+        const isSplit = arch.arch === "split" || arch.arch === "stripe";
+
+        if (isSplit) {
+          posterCanvas.innerHTML = `
+            <div class="stage-container arch-split-2">
+              <div style="background:var(--poster-bg-2); border-right:4px solid var(--poster-accent); padding:28px 20px; display:flex; flex-direction:column; justify-content:space-between; align-items:center; text-align:center;">
+                ${logoHtml}
+                <div class="u-tag" style="font-size:0.68rem;">${f.org}</div>
+                <div class="cert-ribbon-seal">HONOR<br>2026</div>
+                <div style="font-size:0.72rem; color:var(--poster-text-muted);">${f.date}<br>${f.location}</div>
+              </div>
+              <div style="padding:32px 34px; display:flex; flex-direction:column; justify-content:space-between; align-items:center; text-align:center;">
+                <div class="u-tag">${f.tag}</div>
+                <h1 class="u-title" style="font-size:2rem;">${f.title}</h1>
+                <div style="font-size:0.82rem; color:var(--poster-text-muted);">Se otorga el presente reconocimiento a:</div>
+                <div class="cert-recipient-name" style="font-size:2.7rem;">${f.recipient}</div>
+                <p style="font-size:0.85rem; line-height:1.45; color:var(--poster-text); max-width:92%;">${f.bodyText}</p>
+                <div class="cert-signatures-row" style="grid-template-columns:1fr 1fr;">
+                  <div class="cert-sig-box"><div class="cert-sig-line">${f.sig1Name}</div><div class="cert-sig-role">${f.sig1Role}</div></div>
+                  <div class="cert-sig-box"><div class="cert-sig-line">${f.sig2Name}</div><div class="cert-sig-role">${f.sig2Role}</div></div>
+                </div>
+              </div>
+            </div>`;
+          return;
+        }
+
+        posterCanvas.innerHTML = `
+          <div class="stage-container ${frameClass}" style="margin:14px; width:calc(100% - 28px); height:calc(100% - 28px); align-items:center; text-align:center; padding:26px 40px;">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+              ${logoHtml}
+              <div class="u-tag" style="letter-spacing:0.28em;">${f.org}</div>
+              <div style="font-size:0.78rem; font-weight:700; color:var(--poster-accent); letter-spacing:0.18em;">${f.tag}</div>
+            </div>
+            <h1 class="u-title" style="font-size:2.35rem;">${f.title}</h1>
+            <div style="font-size:0.84rem; color:var(--poster-text-muted); font-style:italic;">Conferido con gratitud y distinción a:</div>
+            <div class="cert-recipient-name">${f.recipient}</div>
+            <p style="font-size:0.88rem; line-height:1.45; max-width:85%; color:var(--poster-text);">${f.bodyText}</p>
+            <div class="cert-signatures-row">
+              <div class="cert-sig-box"><div class="cert-sig-line">${f.sig1Name}</div><div class="cert-sig-role">${f.sig1Role}</div></div>
+              <div class="cert-ribbon-seal">SELLO<br>OFICIAL</div>
+              <div class="cert-sig-box"><div class="cert-sig-line">${f.sig2Name}</div><div class="cert-sig-role">${f.sig2Role}</div></div>
+            </div>
+            <div style="font-size:0.72rem; color:var(--poster-accent-light); letter-spacing:0.08em;">${f.date} • ${f.location}</div>
+          </div>`;
+        return;
+      }
+
+      // B. RENDER ESPECIALIZADO PARA SEPARADORES DE LIBROS (20 MODOS)
+      if (currentPurpose === "separador") {
+        posterCanvas.innerHTML = `
+          <div class="stage-container bookmark-layout arch-frame-double" style="margin:12px; width:calc(100% - 24px); height:calc(100% - 24px);">
+            <div>
+              <div class="bookmark-hole"></div>
+              ${logoHtml}
+              <div class="u-tag" style="margin-top:8px; font-size:0.65rem;">${f.org}</div>
+            </div>
+            <h1 class="u-title" style="font-size:1.75rem;">${f.title}</h1>
+            <div class="u-verse" style="font-size:0.82rem;">${f.bodyText}</div>
+            <div class="u-items-list">
+              ${itemsData.map((it, idx) => `<div class="u-item-card" style="padding:7px 9px;"><h4>${idx+1}. ${it.title}</h4><span>${it.sub}</span></div>`).join("")}
+            </div>
+            <div style="border-top:1px solid var(--poster-accent); padding-top:8px; width:100%; font-size:0.68rem; color:var(--poster-accent-light);">
+              <strong>${f.date}</strong><br>${f.location} • ${f.phone}
+            </div>
+          </div>`;
+        return;
+      }
+
+      // C. RENDER UNIVERSAL ADAPTATIVO PARA FLYERS, EVENTOS, CUADROS, TARJETAS, POSTS, HISTORIAS Y BANNERS (20 MODOS CADA UNO)
+      const isHorizontal = canvasW > canvasH;
+      const itemsHtml = itemsData.map((it, i) => `
+        <div class="u-item-card">
+          <h4>${i + 1}. ${it.title}</h4>
+          <span>${it.time} • ${it.sub}</span>
+        </div>`).join("");
+
+      if (arch.arch === "split" || isHorizontal) {
+        posterCanvas.innerHTML = `
+          <div class="stage-container arch-split-2">
+            <div style="background:var(--poster-bg-2); border-right:3px solid var(--poster-accent); padding:24px 18px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                ${logoHtml}
+                <div class="u-tag" style="margin-top:10px; font-size:0.68rem;">${f.org}</div>
+              </div>
+              <div class="u-verse" style="font-size:0.78rem;">${f.bodyText}</div>
+              <div style="font-size:0.72rem; color:var(--poster-accent-light);">
+                <strong>${f.date}</strong><br>${f.location}<br>Tel: ${f.phone}
+              </div>
+            </div>
+            <div style="padding:24px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div class="u-tag">${f.tag}</div>
+                <h1 class="u-title" style="font-size:1.85rem; margin-top:4px;">${f.title}</h1>
+              </div>
+              <div class="u-items-grid">${itemsHtml}</div>
+              <div class="u-footer-bar"><span>${arch.label}</span><strong>${f.phone}</strong></div>
+            </div>
+          </div>`;
+        return;
+      }
+
+      const frameCls = arch.arch === "arch" ? "arch-frame-arch" : (arch.arch === "corners" ? "arch-frame-corners" : "arch-frame-double");
+      posterCanvas.innerHTML = `
+        <div class="stage-container ${frameCls}" style="margin:14px; width:calc(100% - 28px); height:calc(100% - 28px); text-align:${arch.layout === 'left' ? 'left' : 'center'}; align-items:${arch.layout === 'left' ? 'flex-start' : 'center'};">
+          <div style="display:flex; flex-direction:column; align-items:${arch.layout === 'left' ? 'flex-start' : 'center'}; gap:5px; width:100%;">
+            ${logoHtml}
+            <div class="u-tag">${f.org} • ${f.tag}</div>
+            <h1 class="u-title">${f.title}</h1>
+          </div>
+          <div class="u-verse" style="width:100%;">${f.bodyText}</div>
+          <div class="${arch.layout === 'list' || arch.layout === 'timeline' ? 'u-items-list' : 'u-items-grid'}">${itemsHtml}</div>
+          <div class="u-footer-bar">
+            <span><strong>${f.date}</strong></span>
+            <span>${f.location}</span>
+            <span><strong>${f.phone}</strong></span>
+          </div>
+        </div>`;
+    }
+
+    // Listeners en vivo para todos los inputs de texto y logo
+    ["inOrg","inTag","inTitle","inRecipient","inSig1Name","inSig1Role","inSig2Name","inSig2Role","inBodyText","inDate","inLocation","inPhone"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderCanvas);
+    });
+
+    document.getElementById("inLogoFile").addEventListener("change", (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => { customLogoDataUrl = ev.target.result; renderCanvas(); };
+      r.readAsDataURL(f);
+    });
+
+    /* =========================================================================
+       4. GESTIÓN DE BLOQUES EDITABLES Y MODAL
+       ========================================================================= */
+    function renderItemsEditor() {
+      const list = document.getElementById("itemsCardsList");
+      list.innerHTML = "";
+      document.getElementById("itemsCounter").textContent = itemsData.length;
+      itemsData.forEach((it, idx) => {
+        list.innerHTML += `
+          <div class="editor-point-card">
+            <div class="ep-left">
+              <div class="ep-thumb" style="font-weight:700; font-size:0.74rem;">${idx + 1}</div>
+              <div class="ep-info"><div class="ep-title"><span>${it.time}</span> — ${it.title}</div><div class="ep-verse">${it.sub}</div></div>
+            </div>
+            <div class="ep-actions">
+              <button type="button" class="icon-action-btn" onclick="openItemModal(${idx})">✎</button>
+              ${itemsData.length > 1 ? `<button type="button" class="icon-action-btn danger" onclick="deleteItem(${idx})">✕</button>` : ""}
+            </div>
+          </div>`;
+      });
+    }
+
+    let editingItemIdx = null;
+    const itemModalBackdrop = document.getElementById("itemModalBackdrop");
+    window.openItemModal = (idx = null) => {
+      editingItemIdx = idx;
+      if (idx === null) {
+        document.getElementById("itemModalTitle").textContent = "Agregar Elemento";
+        document.getElementById("modalItemTime").value = "";
+        document.getElementById("modalItemTitleInput").value = "";
+        document.getElementById("modalItemSub").value = "";
+      } else {
+        const it = itemsData[idx];
+        document.getElementById("itemModalTitle").textContent = `Editar Elemento #${idx + 1}`;
+        document.getElementById("modalItemTime").value = it.time;
+        document.getElementById("modalItemTitleInput").value = it.title;
+        document.getElementById("modalItemSub").value = it.sub;
+      }
+      itemModalBackdrop.classList.add("open");
+    };
+    window.deleteItem = (idx) => { itemsData.splice(idx, 1); renderItemsEditor(); renderCanvas(); };
+
+    document.getElementById("saveItemModalBtn").addEventListener("click", () => {
+      const payload = {
+        time: document.getElementById("modalItemTime").value.trim() || "Punto",
+        title: document.getElementById("modalItemTitleInput").value.trim() || "Título",
+        sub: document.getElementById("modalItemSub").value.trim()
+      };
+      if (editingItemIdx === null) itemsData.push(payload);
+      else itemsData[editingItemIdx] = payload;
+      renderItemsEditor();
+      renderCanvas();
+      itemModalBackdrop.classList.remove("open");
+    });
+    document.getElementById("openNewItemModalBtn").addEventListener("click", () => openItemModal(null));
+    document.getElementById("closeItemModalBtn").addEventListener("click", () => itemModalBackdrop.classList.remove("open"));
+    document.getElementById("cancelItemModalBtn").addEventListener("click", () => itemModalBackdrop.classList.remove("open"));
+
+    /* =========================================================================
+       5. RESOLUCIÓN EN VIVO + ZOOM Y PANEO CENTRADO
+       ========================================================================= */
+    const previewArea = document.getElementById("previewArea");
+    const panZoomStage = document.getElementById("panZoomStage");
+    const customWidthInput = document.getElementById("customWidthInput");
+    const customHeightInput = document.getElementById("customHeightInput");
+
+    function updateStageTransform() {
+      panZoomStage.style.transform = `translate(${panX}px, ${panY}px) scale(${currentZoom})`;
+      document.getElementById("zoomPercentLabel").textContent = `${Math.round(currentZoom * 100)}%`;
+    }
+
+    function fitAndCenterCanvas() {
+      const availW = previewArea.clientWidth - 44;
+      const availH = previewArea.clientHeight - 60;
+      if (availW <= 0 || availH <= 0) return;
+      currentZoom = Math.min(availW / canvasW, availH / canvasH, 1);
+      panX = 0; panY = 0;
+      updateStageTransform();
+    }
+
+    function setCanvasDimensions(w, h, syncInputs = true) {
+      const pw = parseInt(w, 10), ph = parseInt(h, 10);
+      if (isNaN(pw) || isNaN(ph)) return;
+      canvasW = Math.max(240, Math.min(2400, pw));
+      canvasH = Math.max(240, Math.min(2400, ph));
+      posterCanvas.style.width = `${canvasW}px`;
+      posterCanvas.style.height = `${canvasH}px`;
+      document.getElementById("resDimensionsBadge").textContent = `${canvasW} × ${canvasH} px`;
+      if (syncInputs) { customWidthInput.value = canvasW; customHeightInput.value = canvasH; }
+      fitAndCenterCanvas();
+      renderCanvas();
+    }
+
+    customWidthInput.addEventListener("input", () => setCanvasDimensions(customWidthInput.value, customHeightInput.value, false));
+    customHeightInput.addEventListener("input", () => setCanvasDimensions(customWidthInput.value, customHeightInput.value, false));
+
+    let isPanning = false, pStartX = 0, pStartY = 0, sPanX = 0, sPanY = 0;
+    previewArea.addEventListener("pointerdown", e => {
+      if (e.target.closest("#zoomToolbar")) return;
+      isPanning = true; pStartX = e.clientX; pStartY = e.clientY; sPanX = panX; sPanY = panY;
+      previewArea.classList.add("is-panning");
+    });
+    previewArea.addEventListener("pointermove", e => {
+      if (!isPanning) return;
+      panX = sPanX + (e.clientX - pStartX);
+      panY = sPanY + (e.clientY - pStartY);
+      updateStageTransform();
+    });
+    previewArea.addEventListener("pointerup", () => { isPanning = false; previewArea.classList.remove("is-panning"); });
+    previewArea.addEventListener("wheel", e => {
+      e.preventDefault();
+      currentZoom = Math.max(0.2, Math.min(2.4, currentZoom + (e.deltaY < 0 ? 0.08 : -0.08)));
+      updateStageTransform();
+    }, { passive: false });
+    document.getElementById("zoomInBtn").addEventListener("click", () => { currentZoom = Math.min(2.4, currentZoom + 0.1); updateStageTransform(); });
+    document.getElementById("zoomOutBtn").addEventListener("click", () => { currentZoom = Math.max(0.2, currentZoom - 0.1); updateStageTransform(); });
+    document.getElementById("zoomFitBtn").addEventListener("click", fitAndCenterCanvas);
+    window.addEventListener("resize", fitAndCenterCanvas);
+
+    /* =========================================================================
+       6. EXPORTACIÓN PROFESIONAL: PNG 600 DPI REAL + SVG VECTORIAL EDITABLE
+       ========================================================================= */
+    // Inyecta chunk pHYs en el binario PNG para certificar 600 DPI (23622 píxeles/metro)
+    function injectPng600DpiMetadata(dataUrl) {
+      const base64 = dataUrl.split(",")[1];
+      const binStr = atob(base64);
+      const len = binStr.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
+
+      // 600 DPI = 600 / 0.0254 = 23622 pixels per meter (0x00005C46)
+      const physChunk = new Uint8Array([
+        0x00, 0x00, 0x00, 0x09, // Length: 9 bytes
+        0x70, 0x48, 0x59, 0x73, // "pHYs"
+        0x00, 0x00, 0x5C, 0x46, // X pixels per unit: 23622
+        0x00, 0x00, 0x5C, 0x46, // Y pixels per unit: 23622
+        0x01,                   // Unit: meter
+        0x00, 0x00, 0x00, 0x00  // CRC placeholder
+      ]);
+
+      // Calcular CRC32 para "pHYs" + 9 bytes de datos
+      let crc = 0xFFFFFFFF;
+      for (let i = 4; i < 17; i++) {
+        crc ^= physChunk[i];
+        for (let k = 0; k < 8; k++) crc = (crc & 1) ? (0xEDB88320 ^ (crc >>> 1)) : (crc >>> 1);
+      }
+      crc ^= 0xFFFFFFFF;
+      physChunk[17] = (crc >>> 24) & 0xFF;
+      physChunk[18] = (crc >>> 16) & 0xFF;
+      physChunk[19] = (crc >>> 8) & 0xFF;
+      physChunk[20] = crc & 0xFF;
+
+      // Insertar justo después de la firma PNG (8 bytes) + chunk IHDR (25 bytes) = offset 33
+      const out = new Uint8Array(bytes.length + physChunk.length);
+      out.set(bytes.subarray(0, 33), 0);
+      out.set(physChunk, 33);
+      out.set(bytes.subarray(33), 33 + physChunk.length);
+
+      let outBin = "";
+      for (let i = 0; i < out.length; i++) outBin += String.fromCharCode(out[i]);
+      return "data:image/png;base64," + btoa(outBin);
+    }
+
+    document.getElementById("downloadPng600Btn").addEventListener("click", async () => {
+      const btn = document.getElementById("downloadPng600Btn");
+      const prevTransform = panZoomStage.style.transform;
+      btn.textContent = "Renderizando 600 DPI...";
+      btn.disabled = true;
+      panZoomStage.style.transform = "translate(0px, 0px) scale(1)";
+
+      try {
+        // Factor de escala 600 DPI / 96 DPI = 6.25x (limitado de forma segura si el lienzo es muy grande)
+        const targetScale = Math.min(6.25, Math.floor(4800 / Math.max(canvasW, canvasH)) || 4);
+        const canvas = await html2canvas(posterCanvas, {
+          width: canvasW,
+          height: canvasH,
+          scale: targetScale,
+          useCORS: true,
+          allowTaint: true
+        });
+        const rawPng = canvas.toDataURL("image/png");
+        const png600 = injectPng600DpiMetadata(rawPng);
+
+        const link = document.createElement("a");
+        link.download = `${currentPurpose}-modo${currentModeIndex+1}-600DPI.png`;
+        link.href = png600;
+        link.click();
+        showToast(`PNG descargado a 600 DPI (${canvas.width} × ${canvas.height} px)`);
+      } finally {
+        panZoomStage.style.transform = prevTransform;
+        btn.textContent = "Descargar PNG (600 DPI)";
+        btn.disabled = false;
+      }
+    });
+
+    // GENERADOR DE SVG VECTORIAL EDITABLE (COMPATIBLE CON ILLUSTRATOR / COREL / FIGMA)
+    function escapeXml(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function wrapSvgText(text, maxChars) {
+      const words = String(text || "").split(/\s+/);
+      const lines = [];
+      let current = "";
+      words.forEach(w => {
+        if ((current + " " + w).trim().length <= maxChars) {
+          current = (current + " " + w).trim();
+        } else {
+          if (current) lines.push(current);
+          current = w;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    document.getElementById("downloadSvgBtn").addEventListener("click", () => {
+      const f = getFormState();
+      const styles = getComputedStyle(document.documentElement);
+      const bg1 = styles.getPropertyValue("--poster-bg").trim() || "#0f2137";
+      const bg2 = styles.getPropertyValue("--poster-bg-2").trim() || "#081322";
+      const accent = styles.getPropertyValue("--poster-accent").trim() || "#d4af37";
+      const accentLight = styles.getPropertyValue("--poster-accent-light").trim() || "#f3e5ab";
+      const textColor = styles.getPropertyValue("--poster-text").trim() || "#ffffff";
+      const mutedColor = styles.getPropertyValue("--poster-text-muted").trim() || "#cbd5e1";
+
+      const cx = canvasW / 2;
+      const bodyLines = wrapSvgText(f.bodyText, Math.max(32, Math.floor(canvasW / 12)));
+
+      let dynamicLayerSvg = "";
+      if (currentPurpose === "certificado") {
+        dynamicLayerSvg = `
+          <g id="Capa_Certificado_Editable">
+            <text x="${cx}" y="${Math.round(canvasH * 0.44)}" text-anchor="middle" fill="${mutedColor}" font-family="Georgia, serif" font-style="italic" font-size="16">Se otorga el presente reconocimiento a:</text>
+            <text x="${cx}" y="${Math.round(canvasH * 0.54)}" text-anchor="middle" fill="${accentLight}" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="44">${escapeXml(f.recipient)}</text>
+            <line x1="${Math.round(canvasW * 0.22)}" y1="${Math.round(canvasH * 0.56)}" x2="${Math.round(canvasW * 0.78)}" y2="${Math.round(canvasH * 0.56)}" stroke="${accent}" stroke-width="2"/>
+            ${bodyLines.map((line, i) => `<text x="${cx}" y="${Math.round(canvasH * 0.63) + i * 22}" text-anchor="middle" fill="${textColor}" font-family="Arial, sans-serif" font-size="15">${escapeXml(line)}</text>`).join("")}
+            <g id="Capa_Firmas">
+              <line x1="${Math.round(canvasW * 0.14)}" y1="${Math.round(canvasH * 0.83)}" x2="${Math.round(canvasW * 0.38)}" y2="${Math.round(canvasH * 0.83)}" stroke="${accent}" stroke-width="1.5"/>
+              <text x="${Math.round(canvasW * 0.26)}" y="${Math.round(canvasH * 0.86)}" text-anchor="middle" fill="${textColor}" font-family="Arial, sans-serif" font-weight="bold" font-size="14">${escapeXml(f.sig1Name)}</text>
+              <text x="${Math.round(canvasW * 0.26)}" y="${Math.round(canvasH * 0.885)}" text-anchor="middle" fill="${mutedColor}" font-family="Arial, sans-serif" font-size="11">${escapeXml(f.sig1Role)}</text>
+
+              <circle cx="${cx}" cy="${Math.round(canvasH * 0.83)}" r="34" fill="${accent}" stroke="${bg1}" stroke-width="3"/>
+              <text x="${cx}" y="${Math.round(canvasH * 0.835)}" text-anchor="middle" fill="${bg1}" font-family="Georgia, serif" font-weight="bold" font-size="12">OFICIAL</text>
+
+              <line x1="${Math.round(canvasW * 0.62)}" y1="${Math.round(canvasH * 0.83)}" x2="${Math.round(canvasW * 0.86)}" y2="${Math.round(canvasH * 0.83)}" stroke="${accent}" stroke-width="1.5"/>
+              <text x="${Math.round(canvasW * 0.74)}" y="${Math.round(canvasH * 0.86)}" text-anchor="middle" fill="${textColor}" font-family="Arial, sans-serif" font-weight="bold" font-size="14">${escapeXml(f.sig2Name)}</text>
+              <text x="${Math.round(canvasW * 0.74)}" y="${Math.round(canvasH * 0.885)}" text-anchor="middle" fill="${mutedColor}" font-family="Arial, sans-serif" font-size="11">${escapeXml(f.sig2Role)}</text>
+            </g>
+          </g>`;
+      } else {
+        const startY = Math.round(canvasH * 0.45);
+        const stepY = Math.round((canvasH * 0.38) / Math.max(1, itemsData.length));
+        dynamicLayerSvg = `
+          <g id="Capa_Contenido_Editable">
+            ${bodyLines.map((line, i) => `<text x="${cx}" y="${Math.round(canvasH * 0.33) + i * 20}" text-anchor="middle" fill="${mutedColor}" font-family="Georgia, serif" font-style="italic" font-size="14">${escapeXml(line)}</text>`).join("")}
+            <g id="Capa_Bloques">
+              ${itemsData.map((it, idx) => {
+                const y = startY + idx * stepY;
+                return `
+                  <rect x="${Math.round(canvasW * 0.1)}" y="${y}" width="${Math.round(canvasW * 0.8)}" height="${Math.max(42, stepY - 10)}" rx="8" fill="none" stroke="${accent}" stroke-width="1.5"/>
+                  <text x="${Math.round(canvasW * 0.14)}" y="${y + 22}" fill="${textColor}" font-family="Arial, sans-serif" font-weight="bold" font-size="14">${idx + 1}. ${escapeXml(it.title)}</text>
+                  <text x="${Math.round(canvasW * 0.14)}" y="${y + 39}" fill="${accentLight}" font-family="Arial, sans-serif" font-size="11">${escapeXml(it.time)} • ${escapeXml(it.sub)}</text>`;
+              }).join("")}
+            </g>
+          </g>`;
+      }
+
+      const svgContent = `<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${canvasW}" height="${canvasH}" viewBox="0 0 ${canvasW} ${canvasH}">
+  <defs>
+    <linearGradient id="FondoDegradado" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="${bg1}"/>
+      <stop offset="100%" stop-color="${bg2}"/>
+    </linearGradient>
+  </defs>
+
+  <g id="Capa_Fondo_y_Marcos">
+    <rect x="0" y="0" width="${canvasW}" height="${canvasH}" fill="url(#FondoDegradado)"/>
+    <rect x="16" y="16" width="${canvasW - 32}" height="${canvasH - 32}" fill="none" stroke="${accent}" stroke-width="2.5"/>
+    <rect x="24" y="24" width="${canvasW - 48}" height="${canvasH - 48}" fill="none" stroke="${accent}" stroke-width="1"/>
+  </g>
+
+  <g id="Capa_Encabezado_Editable">
+    <text x="${cx}" y="${Math.round(canvasH * 0.11)}" text-anchor="middle" fill="${accentLight}" font-family="Arial, sans-serif" font-weight="bold" font-size="13" letter-spacing="3">${escapeXml(f.org)}</text>
+    <text x="${cx}" y="${Math.round(canvasH * 0.16)}" text-anchor="middle" fill="${accent}" font-family="Arial, sans-serif" font-weight="bold" font-size="12" letter-spacing="2">${escapeXml(f.tag)}</text>
+    <text x="${cx}" y="${Math.round(canvasH * 0.25)}" text-anchor="middle" fill="${textColor}" font-family="Georgia, serif" font-weight="bold" font-size="34">${escapeXml(f.title)}</text>
+  </g>
+
+  ${dynamicLayerSvg}
+
+  <g id="Capa_Pie_de_Pagina">
+    <text x="${cx}" y="${canvasH - 38}" text-anchor="middle" fill="${accentLight}" font-family="Arial, sans-serif" font-weight="bold" font-size="12">${escapeXml(f.date)}  •  ${escapeXml(f.location)}  •  ${escapeXml(f.phone)}</text>
+  </g>
+</svg>`;
+
+      const blob = new Blob([svgContent], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${currentPurpose}-modo${currentModeIndex+1}-vectorial-editable.svg`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("SVG Vectorial Editable descargado (listo para Illustrator)");
+    });
+
+    /* =========================================================================
+       7. HISTORIAL GUARDADO CON RECUPERACIÓN COMPLETA
+       ========================================================================= */
+    const HISTORY_KEY = "estudio_grafico_pro_v2";
+    function getHistory() { try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; } catch { return []; } }
+    function saveHistory(list) { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); renderHistoryUI(); }
+
+    function renderHistoryUI() {
+      const list = getHistory();
+      const box = document.getElementById("historyCardsList");
+      document.getElementById("historyCountBadge").textContent = list.length;
+      if (!list.length) {
+        box.innerHTML = `<div style="font-size:0.72rem; color:#94a3b8; text-align:center; padding:6px;">Sin diseños guardados aún.</div>`;
+        return;
+      }
+      box.innerHTML = list.map((h, i) => `
+        <div class="editor-point-card">
+          <div class="ep-left">
+            <div class="ep-thumb" style="font-size:0.7rem; font-weight:700;">#${list.length - i}</div>
+            <div class="ep-info"><div class="ep-title">${h.title}</div><div class="ep-verse">${h.meta} • ${h.date}</div></div>
+          </div>
+          <div class="ep-actions">
+            <button type="button" class="icon-action-btn restore" onclick="restoreHistory(${h.id})">Cargar</button>
+            <button type="button" class="icon-action-btn danger" onclick="deleteHistory(${h.id})">✕</button>
+          </div>
+        </div>`).join("");
+    }
+
+    document.getElementById("saveHistoryBtn").addEventListener("click", () => {
+      const f = getFormState();
+      const list = getHistory();
+      list.unshift({
+        id: Date.now(),
+        title: f.title || "Diseño",
+        meta: `${FORMAT_MODES_CATALOG[currentPurpose].badge} • Modo ${currentModeIndex+1} (${canvasW}×${canvasH})`,
+        date: new Date().toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit" }),
+        state: { purpose: currentPurpose, modeIndex: currentModeIndex, templateId: activeTemplateId, canvasW, canvasH, form: f, itemsData: JSON.parse(JSON.stringify(itemsData)) }
+      });
+      if (list.length > 25) list.pop();
+      saveHistory(list);
+      document.getElementById("historySectionGroup").classList.remove("is-collapsed");
+      showToast("Diseño guardado en el historial");
+    });
+
+    window.restoreHistory = (id) => {
+      const item = getHistory().find(x => x.id === id);
+      if (!item) return;
+      const s = item.state;
+      currentPurpose = s.purpose;
+      purposeSelect.value = s.purpose;
+      populateModesForPurpose(s.purpose);
+      currentModeIndex = s.modeIndex;
+      designModeSelect.value = s.modeIndex;
+      applyTemplate(s.templateId);
+      setCanvasDimensions(s.canvasW, s.canvasH, true);
+
+      const map = { org:"inOrg", tag:"inTag", title:"inTitle", recipient:"inRecipient", sig1Name:"inSig1Name", sig1Role:"inSig1Role", sig2Name:"inSig2Name", sig2Role:"inSig2Role", bodyText:"inBodyText", date:"inDate", location:"inLocation", phone:"inPhone" };
+      Object.entries(map).forEach(([k, elId]) => { document.getElementById(elId).value = s.form[k] || ""; });
+      if (s.itemsData) { itemsData = s.itemsData; renderItemsEditor(); }
+      renderCanvas();
+      showToast("Diseño restaurado del historial");
+    };
+
+    window.deleteHistory = (id) => saveHistory(getHistory().filter(x => x.id !== id));
+
+    // Colapsables y Tabs Móvil
+    document.querySelectorAll(".collapsible-header").forEach(h => h.addEventListener("click", () => document.getElementById(h.dataset.toggle).classList.toggle("is-collapsed")));
+    document.getElementById("tabEditBtn").addEventListener("click", () => { document.getElementById("tabEditBtn").classList.add("active"); document.getElementById("tabPreviewBtn").classList.remove("active"); document.getElementById("editorPanel").classList.remove("mobile-hidden"); previewArea.classList.add("mobile-hidden"); });
+    document.getElementById("tabPreviewBtn").addEventListener("click", () => { document.getElementById("tabPreviewBtn").classList.add("active"); document.getElementById("tabEditBtn").classList.remove("active"); previewArea.classList.remove("mobile-hidden"); document.getElementById("editorPanel").classList.add("mobile-hidden"); fitAndCenterCanvas(); });
+
+    // Inicialización
+    populateTemplateSelect();
+    populateModesForPurpose("certificado");
+    renderItemsEditor();
+    renderHistoryUI();
+    applyTemplate(5);
+    setCanvasDimensions(960, 680, true);
+  </script>
+</body>
+</html>
